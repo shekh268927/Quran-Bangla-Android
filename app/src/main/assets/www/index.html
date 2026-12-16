@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>কুরআন • Quran</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="emblem">۞</span><div><h1 data-i18n="appTitle">কুরআন • Quran</h1><small data-i18n="subtitle">মূলধাতু-ভিত্তিক বাংলা অনুবাদ</small></div></div>
+    <select id="surahSelect"></select>
+  </header>
+  <main>
+    <section id="view-reader" class="view active"><div id="ayahContainer"></div></section>
+    <section id="view-search" class="view">
+      <div class="card"><input type="text" id="searchInput" placeholder="মূলধাতু, আরবি বা বাংলা অর্থ খুঁজুন..." /><button id="searchBtn" class="primary-btn">খুঁজুন</button></div>
+      <div id="searchResults"></div>
+    </section>
+    <section id="view-settings" class="view">
+      <div class="card">
+        <h3>সেটিংস ও ব্যাকআপ</h3>
+        <label class="row"><span>ভাষা (Language)</span>
+          <select id="uiLangSelect">
+            <option value="bn">বাংলা</option><option value="as">অসমীয়া</option>
+            <option value="hi">हिन्दी</option><option value="id">Bahasa Indonesia</option><option value="en">English</option>
+          </select>
+        </label>
+        <label class="row"><span>"Salamun Alaikum" সালাম</span><input type="checkbox" id="greetingToggle" checked /></label>
+        <label class="row"><span>ভয়েস (TTS Voice)</span><select id="voiceSelect"></select></label>
+        <label class="row"><span>ডার্ক মোড (Dark Mode)</span><input type="checkbox" id="darkModeToggle" /></label>
+        <button id="exportBtn" class="gold-btn">ব্যাকআপ JSON তৈরি করুন</button>
+        <textarea id="backupArea" rows="3" placeholder="রিস্টোর করার জন্য JSON পেস্ট করুন..."></textarea>
+        <button id="importBtn" class="outline-btn">JSON রিস্টোর করুন</button>
+      </div>
+    </section>
+  </main>
+  <div id="editModal" class="modal hidden">
+    <div class="modal-body">
+      <h3>অনুবাদ সম্পাদনা (আরবি সুরক্ষিত)</h3>
+      <div id="lockedArabicDisplay" class="arabic-locked"></div>
+      <div id="wordFields"><label>বাংলা উচ্চারণ</label><input type="text" id="editPronInput" /><label>বাংলা অর্থ</label><input type="text" id="editMeanInput" /></div>
+      <div id="ayahFields" style="display:none;"><label>আয়াতের পূর্ণ বাংলা অনুবাদ</label><textarea id="editTransInput" rows="3"></textarea><label>গবেষণা নোট</label><textarea id="editNoteInput" rows="2"></textarea></div>
+      <div class="modal-actions">
+        <button id="saveEditBtn" class="primary-btn">Save ✓</button>
+        <button id="resetEditBtn" class="outline-btn">Reset</button>
+        <button id="closeModalBtn" class="outline-btn">Close</button>
+      </div>
+    </div>
+  </div>
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="reader">সূরাসমূহ</button>
+    <button class="nav-btn" data-tab="search">অনুসন্ধান</button>
+    <button class="nav-btn" data-tab="settings">সেটিংস</button>
+  </nav>
+  <script src="app.js"></script>
+</body>
+</html>

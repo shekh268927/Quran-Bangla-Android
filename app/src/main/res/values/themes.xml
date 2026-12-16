@@ -1,0 +1,14 @@
+<resources>
+    <style name="Theme.QuranBangla" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#065F46</item>
+        <item name="colorPrimaryVariant">#044E3A</item>
+        <item name="colorSecondary">#D4AF37</item>
+        <item name="android:statusBarColor">#065F46</item>
+        <item name="android:navigationBarColor">#065F46</item>
+    </style>
+    <style name="Theme.QuranBangla.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#065F46</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.QuranBangla</item>
+    </style>
+</resources>
